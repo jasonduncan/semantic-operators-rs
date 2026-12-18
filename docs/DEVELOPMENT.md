@@ -76,6 +76,12 @@ the documentation checker catches stale provenance. The Python 3.13 reference
 includes Python 3.12+ compensated summation behavior; changing that baseline is a
 compatibility decision. Never derive expected parity values from Rust output.
 
+If the frozen Python baseline changes Unicode versions, update
+`tools/export_repr_boundaries.py` and regenerate the wire table:
+`python3 tools/export_repr_boundaries.py > src/wire/repr_boundaries.rs`.
+That table keeps Python printability independent of the Rust toolchain without
+adding a runtime dependency.
+
 ## Change discipline
 
 Add behavior tests for numeric boundaries, invalid inputs, ordering, cancellation,

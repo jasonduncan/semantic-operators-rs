@@ -148,8 +148,9 @@ Report vulnerabilities through the private channel in [Security](SECURITY.md).
 ## License
 
 Original project code is licensed under [MIT](LICENSE). CPython-derived numeric
-code retains the [Python-2.0 license and notices](LICENSE-PYTHON); the current
-source declares the aggregate license `MIT AND Python-2.0`. See [NOTICE.md](NOTICE.md) for provenance.
+code retains the [Python-2.0 license and notices](LICENSE-PYTHON); the generated
+printability data retains [Unicode-3.0 terms](NOTICE.md). The current source
+declares the aggregate license `MIT AND Python-2.0 AND Unicode-3.0`. See [NOTICE.md](NOTICE.md) for provenance.
 New contributions submitted for inclusion use MIT terms; upstream portions retain
 their own terms and notices. Only contribute material you have permission to
 license. See [contribution terms](CONTRIBUTING.md#contribution-terms).

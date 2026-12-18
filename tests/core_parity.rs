@@ -84,7 +84,7 @@ fn to_json(value: Option<&AnswerValue>) -> Value {
     }
 }
 #[test]
-fn all_38_frozen_python_cases() {
+fn all_frozen_python_cases() {
     let fixture = fixtures();
     let mut count = 0;
     for case in fixture["answer_cases"].as_array().unwrap() {
@@ -127,7 +127,16 @@ fn all_38_frozen_python_cases() {
                 error.path().unwrap_or(""),
                 expected["path"].as_str().unwrap()
             );
-            assert_eq!(error.to_string(), expected["message"].as_str().unwrap());
+            assert_eq!(
+                error.to_string(),
+                expected["message"].as_str().unwrap(),
+                "{}",
+                case["id"]
+            );
+            assert_eq!(
+                wire::encode_error(&error, None)["error"]["code"],
+                "invalid_request"
+            );
         } else {
             let r = decoded.unwrap();
             assert_eq!(
@@ -137,7 +146,7 @@ fn all_38_frozen_python_cases() {
         }
         count += 1;
     }
-    assert_eq!(count, 38);
+    assert_eq!(count, 43);
 }
 #[test]
 fn invalid_questions_and_serde_cannot_bypass_validation() {

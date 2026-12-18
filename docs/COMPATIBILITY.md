@@ -64,12 +64,11 @@ Do not include raw response data. Error codes remain `invalid_request`,
 Byte ordering of JSON keys is not a semantic requirement, but ordered arrays,
 probability presentation order, exact request contents, and numeric results are.
 
-Known diagnostic limitation: duplicate-name messages reproduce quoting and control
-character escapes but do not fully reproduce Python `repr` for all Unicode classes.
-For example, NBSP (U+00A0) and zero-width space (U+200B) remain literal in Rust while
-Python escapes them. Validation, error classification and field paths are unchanged;
-byte-for-byte message parity is limited to the frozen cases. A complete Unicode
-repr implementation is deferred rather than adding a dependency solely for diagnostics.
+Duplicate question and choice-option names use CPython 3.13's `repr` escaping,
+including nonprintable Unicode scalars. The formatter uses printability data
+generated for Unicode 15.1 rather than the compiler's Unicode version. Printable
+characters remain literal. Validation outcomes, error codes and field paths
+are unchanged.
 
 Python's wire encoder uses the first answer's call, even though cascades can have
 mixed calls. Rust schema 1 must reproduce this compatibility projection and

@@ -1,7 +1,7 @@
 {
   "fixture_version": 1,
   "reference_revision": "07fb1f3109dac2e69a7dafe9fa349d0daa52012d",
-  "generator_sha256": "ace20d47974932f7e252dfffae776c023a1c470b4c52115322d18ced20141692",
+  "generator_sha256": "bb67fb738e7b8b1c016685ab10238014d249818e89c6915bb023ceb55b9c9496",
   "answer_cases": [
     {
       "id": "boolean_true",
@@ -760,6 +760,120 @@
       "expected_error": {
         "path": "",
         "message": "the request must be a JSON object"
+      }
+    },
+    {
+      "id": "duplicate_question_nbsp",
+      "request": {
+        "state": "Synthetic support message",
+        "questions": [
+          {
+            "name": "sales\u00a0tax",
+            "type": "boolean",
+            "instructions": "Is it relevant?"
+          },
+          {
+            "name": "sales\u00a0tax",
+            "type": "boolean",
+            "instructions": "Is it relevant?"
+          }
+        ]
+      },
+      "expected_error": {
+        "path": "questions[1].name",
+        "message": "questions[1].name: 'sales\\xa0tax' is used twice"
+      }
+    },
+    {
+      "id": "duplicate_question_separator",
+      "request": {
+        "state": "Synthetic support message",
+        "questions": [
+          {
+            "name": "r\u00e9sum\u00e9 e\u0301\u2028line",
+            "type": "boolean",
+            "instructions": "Is it relevant?"
+          },
+          {
+            "name": "r\u00e9sum\u00e9 e\u0301\u2028line",
+            "type": "boolean",
+            "instructions": "Is it relevant?"
+          }
+        ]
+      },
+      "expected_error": {
+        "path": "questions[1].name",
+        "message": "questions[1].name: 'r\u00e9sum\u00e9 e\u0301\\u2028line' is used twice"
+      }
+    },
+    {
+      "id": "duplicate_question_format",
+      "request": {
+        "state": "Synthetic support message",
+        "questions": [
+          {
+            "name": "template\u200bname",
+            "type": "boolean",
+            "instructions": "Is it relevant?"
+          },
+          {
+            "name": "template\u200bname",
+            "type": "boolean",
+            "instructions": "Is it relevant?"
+          }
+        ]
+      },
+      "expected_error": {
+        "path": "questions[1].name",
+        "message": "questions[1].name: 'template\\u200bname' is used twice"
+      }
+    },
+    {
+      "id": "duplicate_choice_nonprintable",
+      "request": {
+        "state": "Synthetic support message",
+        "questions": [
+          {
+            "name": "kind",
+            "type": "choice",
+            "instructions": "Choose a category.",
+            "options": [
+              "\u0378\ue000\udb40\udc01",
+              {
+                "name": "\u0378\ue000\udb40\udc01",
+                "description": "Same name with a description"
+              }
+            ]
+          }
+        ]
+      },
+      "expected_error": {
+        "path": "questions[0].options[1]",
+        "message": "questions[0].options[1]: option '\\u0378\\ue000\\U000e0001' is used twice"
+      }
+    },
+    {
+      "id": "duplicate_choice_quotes_and_printable",
+      "request": {
+        "state": "Synthetic support message",
+        "questions": [
+          {
+            "name": "kind",
+            "type": "choice",
+            "instructions": "Choose a category.",
+            "options": [
+              "name 'A' \"B\"\\\t\n\ud83d\udc08",
+              {
+                "name": "name 'A' \"B\"\\\t\n\ud83d\udc08",
+                "description": "Same name with a description"
+              }
+            ]
+          }
+        ]
+      },
+      "expected_error": {
+        "path": "questions[0].options[1]",
+        "message": "questions[0].options[1]: option 'name \\'A\\' \"B\"\\\\\\t\\n\ud83d\udc08' is used twice"
       }
     }
   ]

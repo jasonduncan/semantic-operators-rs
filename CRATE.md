@@ -65,7 +65,8 @@ explains API and compiler compatibility; repository main may include unreleased 
 
 Original project code uses the [MIT License](https://github.com/jasonduncan/semantic-operators-rs/blob/main/LICENSE).
 CPython-derived numeric code retains [Python-2.0 terms](https://github.com/jasonduncan/semantic-operators-rs/blob/main/LICENSE-PYTHON);
-the current source declares the aggregate license `MIT AND Python-2.0`. See
+the generated printability data retains Unicode-3.0 terms.
+The current source declares the aggregate license `MIT AND Python-2.0 AND Unicode-3.0`. See
 [NOTICE.md](https://github.com/jasonduncan/semantic-operators-rs/blob/main/NOTICE.md).
 New contributions use MIT terms; preserve upstream licenses and notices.
 See [Contributing](https://github.com/jasonduncan/semantic-operators-rs/blob/main/CONTRIBUTING.md)

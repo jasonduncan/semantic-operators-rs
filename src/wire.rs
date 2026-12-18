@@ -2,6 +2,9 @@
 use crate::{Answer, AnswerValue, Boolean, Choice, Error, ErrorKind, Question, Score, State};
 use indexmap::IndexMap;
 use serde_json::{Map, Value, json};
+
+mod repr_boundaries;
+
 /// A decoded schema-1 request. Images and Box questions are excluded.
 #[derive(Clone, Debug)]
 pub struct WireRequest {
@@ -234,6 +237,13 @@ fn decode_options(
     }
     Ok(result)
 }
+fn python_is_printable(c: char) -> bool {
+    // CPython's repr uses its Unicode 15.1 data, not Rust's toolchain-dependent tables.
+    let runs =
+        repr_boundaries::PRINTABILITY_BOUNDARIES.partition_point(|&start| start <= u32::from(c));
+    runs % 2 == 0
+}
+
 fn python_repr(s: &str) -> String {
     let quote = if s.contains('\'') && !s.contains('"') {
         '"'
@@ -252,12 +262,14 @@ fn python_repr(s: &str) -> String {
                 out.push('\\');
                 out.push(c);
             }
-            c if c.is_control() => {
+            c if !python_is_printable(c) => {
                 let n = c as u32;
                 if n < 256 {
                     out.push_str(&format!("\\x{n:02x}"));
-                } else {
+                } else if n <= 0xffff {
                     out.push_str(&format!("\\u{n:04x}"));
+                } else {
+                    out.push_str(&format!("\\U{n:08x}"));
                 }
             }
             c => out.push(c),

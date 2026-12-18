@@ -105,6 +105,22 @@ def main():
             {"name": "box", "type": "box", "instructions": "Locate a mug"}]}),
         ("not_object", []),
     ]
+    for suffix, name in [
+        ("nbsp", "sales\u00a0tax"),
+        ("separator", "résumé e\u0301\u2028line"),
+        ("format", "template\u200bname"),
+    ]:
+        question = {**request["questions"][0], "name": name}
+        wire_inputs.append((f"duplicate_question_{suffix}", {**request, "questions": [question, question]}))
+    for suffix, name in [
+        ("nonprintable", "\u0378\ue000\U000e0001"),
+        ("quotes_and_printable", "name 'A' \"B\"\\\t\n🐈"),
+    ]:
+        question = {
+            "name": "kind", "type": "choice", "instructions": "Choose a category.",
+            "options": [name, {"name": name, "description": "Same name with a description"}],
+        }
+        wire_inputs.append((f"duplicate_choice_{suffix}", {**request, "questions": [question]}))
     wire_cases = []
     for name, data in wire_inputs:
         record = {"id": name, "request": data}

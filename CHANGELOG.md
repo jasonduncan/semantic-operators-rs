@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Escape nonprintable Unicode in duplicate-name wire errors like Python 3.13,
+  preserving error codes and field paths.
+
 ## 0.1.0-alpha.2 — 2026-10-17
 
 - Add CPython summation attribution and Python license notices; correct combined
