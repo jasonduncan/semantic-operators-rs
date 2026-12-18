@@ -1,6 +1,12 @@
 # Current state
 
-2026-12-18 · portfolio active · dependency maintenance complete.
+2026-12-18 · portfolio active · Unicode diagnostic parity complete.
+
+[PR #9](https://github.com/jasonduncan/semantic-operators-rs/pull/9) closed
+[issue #3](https://github.com/jasonduncan/semantic-operators-rs/issues/3).
+On main, duplicate question and option names now use CPython 3.13 escaping.
+The generated table adds Unicode-3.0 to the source license expression.
+Validation decisions, error codes and paths are unchanged.
 
 The library and standalone triage app now use refreshed lockfiles. Both passed
 the strict dependency audits at the [recorded revision](VALIDATION.md).
@@ -18,7 +24,6 @@ fresh default and optional-feature registry consumers passed. docs.rs serves the
 main, TypeSafe, image, blocking and timeout APIs. See [RELEASE](../docs/RELEASE.md)
 and [VALIDATION](VALIDATION.md) for immutable receipts.
 
-No release blocker remains. Owner/governance follow-ups from the readiness review
-and Unicode diagnostic parity (issue #3) remain tracked. Publication does not
-establish unverified rights/account facts or model quality/performance. No live
-model calls occurred. Next work is a selected product issue or governance follow-up.
+Owner and governance follow-ups from the readiness review remain open.
+No live model calls occurred. A future release needs a new version and
+explicit direction.

@@ -4,8 +4,8 @@
   "name": "Semantic Operators for Rust",
   "portfolio_status": "active",
   "execution_status": "complete",
-  "phase": "Dependency refresh verified after alpha.2",
-  "summary": "Both lockfiles passed strict audits and platform CI. Image support uses base64 0.23 and CI pins setup-python 7.1.0. The published alpha.2 release remains unchanged.",
+  "phase": "Unicode diagnostic parity verified on main",
+  "summary": "PR #9 resolved issue #3. Duplicate-name wire errors match CPython 3.13. Dependency and Unicode updates are unreleased. The published version remains alpha.2.",
   "repository": {
     "remote": "https://github.com/jasonduncan/semantic-operators-rs.git",
     "default_branch": "main"
@@ -18,10 +18,10 @@
     "validation": "VALIDATION.md",
     "local_state": "LOCAL_STATE.md"
   },
-  "next_action": "Review Unicode diagnostic parity under issue #3 or resolve the tracked governance follow-ups.",
+  "next_action": "Select the next product change or address the governance follow-ups in the open-source review.",
   "blockers": [],
-  "updated_at": "2026-12-18T18:54:41Z",
-  "handoff_version": 14,
+  "updated_at": "2026-12-18T19:44:13Z",
+  "handoff_version": 15,
   "tags": [
     "rust",
     "semantic-operators"

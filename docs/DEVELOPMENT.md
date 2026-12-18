@@ -76,11 +76,25 @@ the documentation checker catches stale provenance. The Python 3.13 reference
 includes Python 3.12+ compensated summation behavior; changing that baseline is a
 compatibility decision. Never derive expected parity values from Rust output.
 
-If the frozen Python baseline changes Unicode versions, update
-`tools/export_repr_boundaries.py` and regenerate the wire table:
-`python3 tools/export_repr_boundaries.py > src/wire/repr_boundaries.rs`.
-That table keeps Python printability independent of the Rust toolchain without
-adding a runtime dependency.
+The wire formatter uses a generated table to match CPython 3.13 and Unicode
+15.1 without a runtime dependency. To regenerate it, run the following from
+the repository root. The temporary file preserves the existing table if the
+interpreter version check or generation fails.
+
+```sh
+(
+  set -eu
+  out=src/wire/repr_boundaries.rs
+  tmp=$(mktemp "$out.XXXXXX")
+  trap 'rm -f "$tmp"' EXIT
+  python3.13 tools/export_repr_boundaries.py > "$tmp"
+  chmod 644 "$tmp"
+  mv "$tmp" "$out"
+)
+```
+
+If the frozen baseline changes, review the interpreter and Unicode version
+checks in `tools/export_repr_boundaries.py` before regenerating.
 
 ## Change discipline
 

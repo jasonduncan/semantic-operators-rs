@@ -271,3 +271,12 @@ lockfile update at `4275867` covers #5–#8 in both packages, using Tokio 1.54.2
 Previously, the separate updates left the library on an older URL parser and
 the app on an older JSON parser. Replacing yanked Serde entries also restored
 fresh offline consumer resolution. The published alpha.2 archive is unchanged.
+
+## 2026-12-18 — Unicode wire diagnostics
+
+The initial fork workflows used the earlier lockfiles. After syncing the
+dependency refresh, all 11 checks passed on `b685fc9`. PR #9 merged at
+`c5a1f2f` and closed issue #3. The generated Unicode 15.1 table keeps escaping
+independent of the Rust compiler without a runtime dependency. The follow-up
+documents safe regeneration, links the packaged notice to the generator and
+aligns the license badge with the manifest.

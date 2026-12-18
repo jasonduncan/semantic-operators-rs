@@ -1,7 +1,7 @@
 # Semantic Operators for Rust status and handoff
 
-Updated 2026-12-18. **Dependency maintenance complete.** The latest published
-version is still alpha.2. See [CURRENT.md](CURRENT.md) for remaining follow-ups.
+Updated 2026-12-18. **Unicode diagnostic parity and dependency maintenance
+complete.** The latest published version is still alpha.2. See [CURRENT.md](CURRENT.md).
 
 | Read | Purpose |
 |---|---|

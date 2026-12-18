@@ -4,6 +4,8 @@
 
 - Escape nonprintable Unicode in duplicate-name wire errors like Python 3.13,
   preserving error codes and field paths.
+- Include Unicode-3.0 in the package license expression for the generated
+  printability table.
 
 ## 0.1.0-alpha.2 — 2026-10-17
 

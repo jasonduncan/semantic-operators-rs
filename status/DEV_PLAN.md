@@ -242,3 +242,9 @@ The library and standalone app retain independent lockfiles. Both now resolve
 the same updated JSON, URL, TLS, Serde and Tokio dependencies. Verification
 covers both audits, the Rust 1.85 and stable matrix, and fresh consumers of the
 package. The next product issue remains separate from release work.
+
+## Issue #3 complete — 2026-12-18
+
+PR #9 added five Python-derived fixtures and CPython 3.13 escaping for
+duplicate names in wire schema 1. See [verification](VALIDATION.md) for the
+tested revision and comparison scope. The change is unreleased.

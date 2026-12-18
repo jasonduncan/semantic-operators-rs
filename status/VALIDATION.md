@@ -1,5 +1,23 @@
 # Validation evidence
 
+## Issue #3 — 2026-12-18
+
+The [merge commit](https://github.com/jasonduncan/semantic-operators-rs/commit/c5a1f2f8f514d1053afb2a55f5b1c8c2c2354803)
+has the same Git tree as the approved PR head `b685fc9`. All 11 checks passed,
+including [platform and packaging CI](https://github.com/jasonduncan/semantic-operators-rs/actions/runs/50372554687),
+[dependency policy](https://github.com/jasonduncan/semantic-operators-rs/actions/runs/50372554660)
+and [secret scanning](https://github.com/jasonduncan/semantic-operators-rs/actions/runs/50372554758).
+
+- The Python 0.12.0 reference at `07fb1f3` and CPython 3.13.13 reproduced
+  the fixture file and Unicode 15.1 table byte-for-byte. The formatter matched
+  Python on all 1,112,064 Unicode scalars and 4,913 mixed strings.
+- Local locked checks passed 12 core and wire tests, 88 all-feature tests,
+  and both downstream builds with an isolated cache of locked crates.
+- The documentation follow-up passed the focused tests and package checks.
+  In an isolated copy, the documented procedure preserved the table after
+  the Python 3.12 version check failed and regenerated it exactly on 3.13.
+  The packaged notice links to the verified generator at the merge commit.
+
 ## Dependency maintenance — 2026-12-18
 
 Verified source `4275867bb464d785bf2196789549ec9d6e5dfb26` includes the

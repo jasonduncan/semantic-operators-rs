@@ -3,7 +3,7 @@
 [![crates.io](https://img.shields.io/crates/v/semantic-operators.svg)](https://crates.io/crates/semantic-operators)
 [![docs.rs](https://docs.rs/semantic-operators/badge.svg)](https://docs.rs/semantic-operators)
 [![CI](https://github.com/jasonduncan/semantic-operators-rs/actions/workflows/ci.yml/badge.svg)](https://github.com/jasonduncan/semantic-operators-rs/actions/workflows/ci.yml)
-[![License: MIT and Python-2.0](https://img.shields.io/badge/license-MIT%20AND%20Python--2.0-blue.svg)](NOTICE.md)
+[![Source license: MIT AND Python-2.0 AND Unicode-3.0](https://img.shields.io/badge/license-MIT%20AND%20Python--2.0%20AND%20Unicode--3.0-blue.svg)](NOTICE.md)
 [![Rust: 1.85+](https://img.shields.io/badge/rust-1.85%2B-orange.svg)](VERSIONING.md)
 
 Define semantic questions once, ask interchangeable providers, and retain an
@@ -17,7 +17,7 @@ Verification uses frozen Python outputs, scripted providers and localhost HTTP;
 no hosted inference or model-quality qualification has been performed.
 
 - Cargo package: `semantic-operators`; import: `semantic_operators`.
-- Edition 2024, MSRV Rust 1.85. Original code is MIT; CPython-derived portions retain Python-2.0 terms.
+- Edition 2024, MSRV Rust 1.85. See [License](#license) for source and data terms.
 - Default features have no network or Tokio dependency.
 - Repository: [jasonduncan/semantic-operators-rs](https://github.com/jasonduncan/semantic-operators-rs).
 - Release: [0.1.0-alpha.2 on crates.io](https://crates.io/crates/semantic-operators/0.1.0-alpha.2).

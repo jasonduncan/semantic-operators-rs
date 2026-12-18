@@ -33,7 +33,7 @@ Unicode Character Database 15.1.0. Its values match the General_Category rule
 for C and Z categories, with ASCII space printable, against Unicode's
 [15.1.0 data](https://www.unicode.org/Public/15.1.0/ucd/extracted/DerivedGeneralCategory.txt)
 (© 2023 Unicode®, Inc.). The table is regenerated with
-[tools/export_repr_boundaries.py](tools/export_repr_boundaries.py) and does not
+[tools/export_repr_boundaries.py](https://github.com/jasonduncan/semantic-operators-rs/blob/c5a1f2f8f514d1053afb2a55f5b1c8c2c2354803/tools/export_repr_boundaries.py) and does not
 copy CPython implementation code.
 
 Unicode's [copyright and permission notice](https://www.unicode.org/license.txt):
